@@ -1,28 +1,40 @@
-#!/usr/bin/env node
-// scripts/fetch-data.js
-// 選用的輔助腳本，Claude Code 可用來查天氣
-// 使用方式：node scripts/fetch-data.js --city Taipei
-
-const https = require('https');
-function get(url){
-  return new Promise((res, rej) => {
-    https.get(url, r => {
-      let d = '';
-      r.on('data', c => d += c);
-      r.on('end', () => { try { res(JSON.parse(d)); } catch(e){ rej(e); } });
-    }).on('error', rej);
-  });
+{
+  "date": "2026-05-24",
+  "generated": "2026-05-24T21:00:00+08:00",
+  "weather": {
+    "condition": "多雲",
+    "temp": 28,
+    "humidity": 72
+  },
+  "narration": "入夜了。窗外的台北還留著一點下午的潮濕，路燈把雨後的柏油路染成橘色。今晚我為你備了幾首不趕時間的曲子，還有一個關於等待的故事。不用急，就讓它陪著你。",
+  "schedule": [
+    { "time": "21:00", "title": "靜夜序曲", "type": "music", "active": false },
+    { "time": "21:20", "title": "說書：橘色路燈下的人", "type": "story", "active": true },
+    { "time": "21:45", "title": "Evening Drift", "type": "music", "active": false },
+    { "time": "22:10", "title": "說書：最後一班車", "type": "story", "active": false },
+    { "time": "22:40", "title": "Closing Ambient", "type": "music", "active": false }
+  ],
+  "tracks": [
+    {
+      "title": "Satin",
+      "artist": "Kai Engel",
+      "year": "2014",
+      "url": "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Kai_Engel/Satin/Kai_Engel_-_01_-_Satin.mp3",
+      "tags": "ambient,piano"
+    },
+    {
+      "title": "Void",
+      "artist": "Kai Engel",
+      "year": "2014",
+      "url": "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Kai_Engel/Satin/Kai_Engel_-_02_-_Void.mp3",
+      "tags": "ambient,piano"
+    },
+    {
+      "title": "Home",
+      "artist": "Kai Engel",
+      "year": "2014",
+      "url": "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Kai_Engel/Satin/Kai_Engel_-_03_-_Home.mp3",
+      "tags": "ambient,piano"
+    }
+  ]
 }
-
-const city = process.argv[process.argv.indexOf('--city')+1] || 'Taipei';
-
-(async () => {
-  const d = await get(`https://wttr.in/${encodeURIComponent(city)}?format=j1`);
-  const c = d.current_condition[0];
-  console.log(JSON.stringify({
-    condition: c.weatherDesc[0].value,
-    temp: parseInt(c.temp_C),
-    humidity: parseInt(c.humidity),
-    feels_like: parseInt(c.FeelsLikeC),
-  }, null, 2));
-})();
